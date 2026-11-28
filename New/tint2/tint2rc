@@ -1,0 +1,226 @@
+#------------------------------------------------------------
+# tint2 — three floating dark pills on a transparent top bar
+# Reference: /home/avilash/Music/a.png
+#   left: active window title   center: workspace indicator
+#   right: one pill with volume · battery · disk · CPU · RAM
+#          · brightness, plus clock + tray + power
+#------------------------------------------------------------
+
+#-------------------------------------
+# Background 1: transparent panel
+#-------------------------------------
+rounded = 0
+border_width = 0
+border_sides = TBLR
+border_content_tint_weight = 0
+background_content_tint_weight = 0
+background_color = #000000 0
+border_color = #000000 0
+background_color_hover = #000000 0
+border_color_hover = #000000 0
+background_color_pressed = #000000 0
+border_color_pressed = #000000 0
+
+#-------------------------------------
+# Background 2: dark pill
+#-------------------------------------
+rounded = 9
+border_width = 0
+border_sides = TBLR
+border_content_tint_weight = 0
+background_content_tint_weight = 0
+background_color = #1e2230 92
+border_color = #000000 0
+background_color_hover = #2a3043 95
+border_color_hover = #000000 0
+background_color_pressed = #2a3043 100
+border_color_pressed = #000000 0
+
+#-------------------------------------
+# Background 3: tooltip
+#-------------------------------------
+rounded = 6
+border_width = 1
+border_sides = TBLR
+border_content_tint_weight = 0
+background_content_tint_weight = 0
+background_color = #11111b 95
+border_color = #89b4fa 35
+background_color_hover = #11111b 95
+border_color_hover = #89b4fa 35
+background_color_pressed = #11111b 95
+border_color_pressed = #89b4fa 35
+
+#-------------------------------------
+# Background 4: power button
+#-------------------------------------
+rounded = 9
+border_width = 0
+border_sides = TBLR
+border_content_tint_weight = 0
+background_content_tint_weight = 0
+background_color = #f38ba8 20
+border_color = #000000 0
+background_color_hover = #f38ba8 45
+border_color_hover = #000000 0
+background_color_pressed = #f38ba8 65
+border_color_pressed = #000000 0
+
+#-------------------------------------
+# Panel
+#-------------------------------------
+panel_items = E:F::E:F:E:C:S:P
+panel_size = 100% 28
+panel_margin = 0 4
+panel_padding = 0 0 0
+panel_background_id = 1
+panel_position = top center horizontal
+panel_layer = top
+panel_monitor = all
+panel_dock = 0
+panel_pivot_struts = 0
+panel_shrink = 0
+autohide = 0
+strut_policy = follow_size
+panel_window_name = tint2
+disable_transparency = 0
+mouse_effects = 1
+font_shadow = 0
+mouse_hover_icon_asb = 100 0 0
+mouse_pressed_icon_asb = 100 0 -10
+scale_relative_to_dpi = 0
+scale_relative_to_screen_height = 0
+
+#-------------------------------------
+# Separator: nudges the center pill to the middle of the screen
+#-------------------------------------
+separator = new
+separator_background_id = 1
+separator_color = #000000 0
+separator_style = empty
+separator_size = 323
+separator_padding = 0 0
+
+#-------------------------------------
+# Executor 1: active window title (left pill)
+#-------------------------------------
+execp = new
+execp_command = /home/avilash/.config/tint2/scripts/activewindow.sh
+execp_interval = 1
+execp_continuous = 0
+execp_has_icon = 0
+execp_cache_icon = 0
+execp_font = JetBrainsMono Nerd Font 11
+execp_font_color = #ffffff 100
+execp_markup = 1
+execp_padding = 12 0 0
+execp_background_id = 2
+execp_centered = 0
+execp_tooltip = Active window
+execp_lclick_command = rofi -show window
+execp_rclick_command =
+execp_mclick_command =
+execp_uwheel_command =
+execp_dwheel_command =
+
+#-------------------------------------
+# Executor 2: workspace indicator (center pill)
+#-------------------------------------
+execp = new
+execp_command = /home/avilash/.config/tint2/scripts/pager.sh
+execp_interval = 1
+execp_continuous = 0
+execp_has_icon = 0
+execp_cache_icon = 0
+execp_font = JetBrainsMono Nerd Font 11
+execp_font_color = #ffffff 100
+execp_markup = 1
+execp_padding = 14 0 0
+execp_background_id = 2
+execp_centered = 0
+execp_tooltip = Workspaces · click for next
+execp_lclick_command = /home/avilash/.config/tint2/scripts/pager.sh next
+execp_rclick_command =
+execp_mclick_command =
+execp_uwheel_command =
+execp_dwheel_command =
+
+#-------------------------------------
+# Executor 3: volume / battery / disk / CPU / RAM / brightness pill
+# Click -> system menu · scroll -> volume · middle click -> mute
+#-------------------------------------
+execp = new
+execp_command = /home/avilash/.config/tint2/scripts/rightpill.sh
+execp_interval = 1
+execp_continuous = 0
+execp_has_icon = 0
+execp_cache_icon = 0
+execp_font = JetBrainsMono Nerd Font 11
+execp_font_color = #ffffff 100
+execp_markup = 1
+execp_padding = 12 0 0
+execp_background_id = 2
+execp_centered = 0
+execp_lclick_command = /home/avilash/.config/tint2/scripts/rightmenu.sh
+execp_rclick_command = /home/avilash/.config/tint2/scripts/powermenu.sh
+execp_mclick_command = /home/avilash/.config/tint2/scripts/volume.sh toggle
+execp_uwheel_command = /home/avilash/.config/tint2/scripts/volume.sh up
+execp_dwheel_command = /home/avilash/.config/tint2/scripts/volume.sh down
+
+#-------------------------------------
+# Clock (tooltip = full date + time)
+#-------------------------------------
+time1_format = %H:%M
+time1_font = JetBrainsMono Nerd Font 11
+time1_timezone =
+time2_format =
+time2_font = JetBrainsMono Nerd Font 9
+time2_timezone =
+clock_font_color = #ffffff 100
+clock_padding = 10 0
+clock_background_id = 2
+clock_tooltip = %A, %d %B %Y  %H:%M:%S
+clock_tooltip_timezone =
+clock_lclick_command = /home/avilash/.config/tint2/scripts/popup_calendar.py
+clock_rclick_command =
+clock_mclick_command =
+clock_uwheel_command =
+clock_dwheel_command =
+
+#-------------------------------------
+# Systray: NetworkManager applet
+#-------------------------------------
+systray_padding = 8 2 0
+systray_background_id = 2
+systray_sort = ascending
+systray_icon_size = 24
+systray_icon_asb = 100 0 0
+systray_monitor = 1
+systray_name_filter =
+
+#-------------------------------------
+# Power button
+#-------------------------------------
+button = new
+button_text = 󰐥
+button_lclick_command = /home/avilash/.config/tint2/scripts/powermenu.sh
+button_rclick_command =
+button_mclick_command =
+button_uwheel_command =
+button_dwheel_command =
+button_font = JetBrainsMono Nerd Font 12
+button_font_color = #f38ba8 100
+button_padding = 9 0
+button_background_id = 4
+button_centered = 1
+button_max_icon_size = 0
+button_tooltip = Power menu
+
+#-------------------------------------
+# Tooltip
+#-------------------------------------
+tooltip_show_timeout = 0.4
+tooltip_hide_timeout = 0.1
+tooltip_padding = 8 5
+tooltip_background_id = 3
+tooltip_font_color = #cdd6f4 100
